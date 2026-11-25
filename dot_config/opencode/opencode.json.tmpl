@@ -16,7 +16,17 @@
         "type": "remote",
         "url": "http://127.0.0.1:64342/stream",
         "headers": {}
+      }{{- if (get . "work") }},
+      "slack": {
+        "type": "remote",
+        "url": "https://mcp.slack.com/mcp",
+        "oauth": {
+          "client_id": "4033600543.12518521466881",
+          "scope": "search:read.public search:read.private search:read.mpim search:read.im search:read.files search:read.users files:read emoji:read channels:history groups:history mpim:history im:history channels:read groups:read im:read mpim:read users:read users:read.email reactions:read canvases:read lists:read",
+          "redirect_uri": "http://127.0.0.1:19876/callback"
+        }
       }
+      {{- end }}
     }
   },
   "permissions": [

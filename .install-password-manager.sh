@@ -18,7 +18,11 @@ Darwin)
     if ! command -v brew >/dev/null 2>&1; then
         echo >&2 "Installing homebrew"
         installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
-        /bin/bash -c "$installer"
+        if ( : </dev/tty ) 2>/dev/null; then
+            /bin/bash -c "$installer" </dev/tty >/dev/tty
+        else
+            /bin/bash -c "$installer"
+        fi
         brew analytics off
     fi
 

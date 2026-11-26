@@ -22,7 +22,7 @@ brew trust --cask {{ . | quote }}
 {{ end -}}
 {{ end -}}
 
-brew bundle --file=/dev/stdin <<EOF
+brew bundle --verbose --file=/dev/stdin <<EOF
 {{ range $brews -}}
 brew {{ . | quote }}
 {{ end -}}

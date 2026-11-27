@@ -37,7 +37,7 @@ packages:
       - "font-jetbrains-mono-nerd-font"
       - "ghostty"
       - "google-chrome"
-      - "jetbrains-toolbox"
+      - "intellij-idea"
       - "monitorcontrol"
       - "netbirdio/tap/netbird-ui"
       - "orbstack"

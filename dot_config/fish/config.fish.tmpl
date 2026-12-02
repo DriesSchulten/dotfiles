@@ -18,7 +18,8 @@ set -gx OP_BIOMETRIC_UNLOCK_ENABLED true
 set -gx EDITOR "hx"
 {{ end }}
 fish_add_path ~/.local/bin
-set -g fzf_history_opts --height=100% --layout=reverse-list
+set -gx FZF_DEFAULT_OPTS '--cycle --layout=reverse-list --border --height=90% --preview-window=wrap --marker="*"'
+set -g fzf_history_opts --height=100%
 
 if status is-interactive
   starship init fish | source

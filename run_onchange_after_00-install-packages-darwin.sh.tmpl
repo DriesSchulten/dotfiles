@@ -8,17 +8,34 @@
 #!/bin/bash
 
 set -e
-export PATH="${HOMEBREW_PREFIX:-/opt/homebrew}/bin:/usr/local/bin:$PATH"
-eval "$(brew shellenv bash)"
+
+{{ template "darwin-brew-path.sh" . -}}
+ensure_brew_on_path
+
+trust_package() {
+    local output status
+    if output=$(brew trust "$@" 2>&1); then
+        if [ -n "$output" ]; then
+            printf '%s\n' "$output"
+        fi
+    else
+        status=$?
+        printf '%s\n' "$output" >&2
+        case "$output" in
+            *'`brew trust` and `brew untrust` are only available to administrators (the `admin` or `workbrew` group).'*) ;;
+            *) return "$status" ;;
+        esac
+    fi
+}
 
 {{ range $brews -}}
 {{ if contains "/" . -}}
-brew trust --formula {{ . | quote }}
+trust_package --formula {{ . | quote }}
 {{ end -}}
 {{ end -}}
 {{ range $casks -}}
 {{ if contains "/" . -}}
-brew trust --cask {{ . | quote }}
+trust_package --cask {{ . | quote }}
 {{ end -}}
 {{ end -}}
 

@@ -39,7 +39,6 @@ packages:
       - "google-chrome"
       - "intellij-idea"
       - "monitorcontrol"
-      - "netbirdio/tap/netbird-ui"
       - "orbstack"
       - "slack"
       - "spotify"

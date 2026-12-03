@@ -2,11 +2,14 @@
 #!/bin/bash
 
 set -e
-export PATH="${HOMEBREW_PREFIX:-/opt/homebrew}/bin:/usr/local/bin:$PATH"
+
+{{ template "darwin-brew-path.sh" . -}}
+ensure_brew_on_path
 
 if ! command -v brew >/dev/null 2>&1; then
     installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
     /bin/bash -c "$installer"
+    ensure_brew_on_path
     brew analytics off
 fi
 

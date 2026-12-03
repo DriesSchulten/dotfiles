@@ -45,5 +45,4 @@ packages:
       - "spotify"
       - "whatsapp"
       - "zed"
-    workCasks:
-      - "viscosity"
+    workCasks: []
